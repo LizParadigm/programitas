@@ -4,13 +4,16 @@ falta:
 LucesLed:
     1. una forma de detectar automaticamente el ip de los leds en el router
     2. mas pruebas de conexion para verificar que la conexion funciona aparte de enviar un ping
-    3. ya funciona el cambio de coolor rgb, ahora falta hacer funcional la intensidad:
-        i. la intensidad dicta el valor de rgb en un rango de 0 a 100 siendo 100 255 y 0 0, se debe ajustar mediante una formula math el valor actual de r, g,b  segun la intensidad.
-    4. falta conseguir un bloque de codigo que remplace el evento click = rgb directo por un click = dibujar punto:
+    3. falta conseguir un bloque de codigo que remplace el evento click = rgb directo por un click = dibujar punto:
         i. el punto dibujado debe ser arrastrable.
         ii. el punto no se debe salir de radio_exterior permaneciendo dentro de la circunferencia del circulo cromatico.
         iii. el punto actualiza igual el rgb pero permite ver donde esta el color que se esta emitiendo en los leds.
-    5. faltan los metodos publicos para otros programitas.
+    4. faltan los metodos publicos para otros programitas.
+    5. acabo de notar que el circulo cromatico no captura el rgb de forma separada en 3 (un tercio rojo, uno azul y otro verde) corregir eso.
+    6. falta agregar Signal para actualizacion de interfaz de usuario cada que se ejecuta un metodo.
+        i. actualizacion del panel izquierdo al seleccionar un color guardado.
+    7. falta añadirle estilitos asi bonitos neon y nocturnos para que se vea chido.
+    8. el programita funciona bien. falta modificarlo en cuanto a rutas para su carga en el programa principal o decidirse por volverlo una herramienta de la barra de tareas en la pestañas de iconos.
 CapturaEmisoras_audio:
     1. falta refactorizar el codigo de Musica para que funcione como bloque en esta carpeta.
     2. separar la captura de video de la de audio, dividiendo ambos formatos para sus propios programas

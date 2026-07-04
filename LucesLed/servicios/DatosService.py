@@ -1,32 +1,42 @@
 import json
 from pathlib import Path
 from dataclasses import asdict
-
 from ..modelos import (
-    Configuracion,
+    Datos,
     ColorGuardado,
     Color,
 )
 
 
-class ConfiguracionService():
+class DatosService():
 
     def __init__(self):
         self.ruta = Path(__file__).resolve().parent.parent / "LedStatus.json"
 
         self.datos = self.cargar()
 
-    def get_credenciales(self):
-        return self.datos.ip, self.datos.puerto
-
-    def cambiar_color(self, r, g, b, intensidad=100):
-        cmd = self.datos.cambiar_color_actual(Color(r, g, b, intensidad))
-
+    def alternar_encendido(self) -> None:
+        self.datos.alternar_encendido()
         self.actualizar()
-        return cmd
 
+    def cambiar_color(self, color: Color) -> None:
+        self.datos.cambiar_color_actual(color)
+        self.actualizar()
 
-    def cargar(self) -> Configuracion:
+    def añadir_color(self) -> None:
+        id: int = len(self.datos.colores_guardados)
+        self.datos.añadir_color(id)
+        self.actualizar()
+
+    def actualizar_color_guardado(self, id: int):
+        self.datos.actualizar_color(id)
+        self.actualizar()
+
+    def eliminar_color(self, id: int) -> None:
+        self.datos.eliminar_color(id)
+        self.actualizar()
+
+    def cargar(self) -> Datos:
         with open(self.ruta, "r", encoding="utf-8") as datos:
             data = json.load(datos)
 
@@ -50,18 +60,19 @@ class ConfiguracionService():
             for item in data["guardados"]
         ]
 
-        return Configuracion(
+        return Datos(
             ip=data["ip"],
             puerto=data["puerto"],
+            encendido=data["encendido"],
             color_actual=color_actual,
             colores_guardados=colores_guardados
         )
-
 
     def actualizar(self) -> None:
         data = {
             "ip": self.datos.ip,
             "puerto": self.datos.puerto,
+            "encendido": self.datos.encendido,
             "actual": asdict(self.datos.color_actual),
             "guardados": [
                 asdict(color_guardadp)

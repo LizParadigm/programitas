@@ -1,7 +1,6 @@
 import socket
 import subprocess
 
-
 class ConexionService():
     def __init__(self, ip, puerto) -> None:
         self.configurar(ip, puerto)
@@ -18,26 +17,22 @@ class ConexionService():
             else:
                 return False
 
-        def establecer_conexion():
-            try:
-                print("Ping devuelto")
-                self.socket.connect((self.ip, self.puerto))
-            except Exception as e:
-                print("Error al establecer conexion (ConexionService.py funcion establecer_conexion)", e)
+        if prueba_ping():
+            print("Ping devuelto")
 
-        estado = prueba_ping()
-
-        if estado:
             self.ip = ip
             self.puerto = puerto
 
             self.socket = socket.socket(socket.AF_INET, socket.SOCK_STREAM)
 
-            establecer_conexion()
+            try:
+                self.socket.connect((self.ip, self.puerto))
+            except Exception as e:
+                print("Error al establecer conexion (ConexionService.py funcion establecer_conexion)", e)
 
-    def enviar_color(self, cmd) -> None:
+    def enviar(self, cmd: bytes) -> None:
         print("se enviara: ", cmd)
         try:
             self.socket.send(cmd)
         except Exception as e:
-            print("error: ",e)
+            print("error: ", e)

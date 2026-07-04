@@ -9,7 +9,7 @@ class VentanaPrincipal(QMainWindow):
     def __init__(self):
         super().__init__()
         self.setWindowTitle("E N C L A V E")
-        self.showMaximized()
+        self.showMinimized()
 
         self.construir_interfaz()
 

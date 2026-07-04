@@ -1,0 +1,74 @@
+Lista de comandos identificados desde la app oficial a los leds.
+
+
+APAGAR
+========= POSIBLE COMANDO =========
+Ether / IP / TCP 192.168.0.2:62018 > 47.88.30.119:http PA / Raw
+MAC: 18B905CD49D9
+hexData: 3b24000000000000000000005f
+Bytes: [59, 36, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 95]
+Python: bytes.fromhex("3b24000000000000000000005f")
+
+ENCENDER
+========= POSIBLE COMANDO =========
+Ether / IP / TCP 192.168.0.2:62018 > 47.88.30.119:http PA / Raw
+MAC: 18B905CD49D9
+hexData: 3b23000000000000000000005e
+Bytes: [59, 35, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 94]
+Python: bytes.fromhex("3b23000000000000000000005e")
+
+CAMBIAR COLOR A UNO DE LOS GUARDADOS
+========= POSIBLE COMANDO =========
+Ether / IP / TCP 192.168.0.2:62018 > 47.88.30.119:http PA / Raw
+MAC: 18B905CD49D9
+hexData: 31971aff00000ff0
+Bytes: [49, 151, 26, 255, 0, 0, 15, 240]
+Python: bytes.fromhex("31971aff00000ff0")
+Tipo: RGB
+R=151, G=26, B=255, W=0
+
+CAMBIAR COLOR DIRECTO DE LA PALETA
+========= POSIBLE COMANDO =========
+Ether / IP / TCP 192.168.0.2:62018 > 47.88.30.119:http PA / Raw
+MAC: 18B905CD49D9
+hexData: 319815ff00000fec
+Bytes: [49, 152, 21, 255, 0, 0, 15, 236]
+Python: bytes.fromhex("319815ff00000fec")
+Tipo: RGB
+R=152, G=21, B=255, W=0
+
+CAMBIAR BRILLO/ INTENSIDAD
+========= POSIBLE COMANDO =========
+Ether / IP / TCP 192.168.0.2:62018 > 47.88.30.119:http PA / Raw
+MAC: 18B905CD49D9
+hexData: 31500b8600000f21
+Bytes: [49, 80, 11, 134, 0, 0, 15, 33]
+Python: bytes.fromhex("31500b8600000f21")
+Tipo: RGB
+R=80, G=11, B=134, W=0
+
+se divide en 2 comandos hex
+uno de 13 bytes dedicado a encender y apagar
+    comando identificable por el primer byte[0]: 59 -> 3B
+        byte[1] = 36 -> 24 (apagar):
+            hexData: 3b24000000000000000000005f
+            Bytes: [59, 36, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 95]
+        byte[1] = 35 -> 23 (encender):
+            hexData: 3b23000000000000000000005e
+            Bytes: [59, 35, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 94]
+
+otro de 8 bytes dedicado al cambio de color
+    comando identificable por el primer byte[0]: 49 -> 31
+    traduccion por byte para cambios de color:
+        [0] : etiqueta rgb
+        [1] : rojo
+        [2] : verde
+        [3] : azul
+        [4] : blanco
+        [5] : reservado
+        [6] : finalizador
+        [7] : checksum
+
+parecen calcularse con el checksum.
+    checksum=sum(cmd[:-1]) & 0xFF
+

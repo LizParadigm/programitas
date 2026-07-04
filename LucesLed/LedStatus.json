@@ -1,20 +1,93 @@
 {
   "ip": "192.168.0.4",
   "puerto": 5577,
+  "encendido": false,
   "actual": {
-    "r": 255,
-    "g": 12,
-    "b": 28,
+    "r": 134,
+    "g": 136,
+    "b": 255,
     "intensidad": 100
   },
   "guardados": [
     {
       "id": 0,
       "color": {
+        "r": 231,
+        "g": 255,
+        "b": 221,
+        "intensidad": 100
+      }
+    },
+    {
+      "id": 2,
+      "color": {
         "r": 255,
-        "g": 100,
-        "b": 100,
+        "g": 198,
+        "b": 199,
+        "intensidad": 100
+      }
+    },
+    {
+      "id": 3,
+      "color": {
+        "r": 134,
+        "g": 136,
+        "b": 255,
+        "intensidad": 100
+      }
+    },
+    {
+      "id": 6,
+      "color": {
+        "r": 225,
+        "g": 255,
+        "b": 75,
         "intensidad": 50
+      }
+    },
+    {
+      "id": 7,
+      "color": {
+        "r": 134,
+        "g": 136,
+        "b": 255,
+        "intensidad": 100
+      }
+    },
+    {
+      "id": 9,
+      "color": {
+        "r": 255,
+        "g": 66,
+        "b": 179,
+        "intensidad": 50
+      }
+    },
+    {
+      "id": 9,
+      "color": {
+        "r": 3,
+        "g": 3,
+        "b": 3,
+        "intensidad": 50
+      }
+    },
+    {
+      "id": 9,
+      "color": {
+        "r": 138,
+        "g": 255,
+        "b": 181,
+        "intensidad": 100
+      }
+    },
+    {
+      "id": 9,
+      "color": {
+        "r": 138,
+        "g": 255,
+        "b": 181,
+        "intensidad": 100
       }
     }
   ]
